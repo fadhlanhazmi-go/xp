@@ -91,6 +91,7 @@ func TestLoadMultipleConfigs(t *testing.T) {
 		},
 		DeploymentConfig: DeploymentConfig{
 			EnvironmentType:                    "dev",
+			MaxGoRoutines:                      200,
 			GoogleApplicationCredentialsEnvVar: "GOOGLE_APPLICATION_CREDENTIALS_EXPERIMENT_ENGINE",
 		},
 		AssignedTreatmentLogger: AssignedTreatmentLoggerConfig{
