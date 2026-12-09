@@ -29,7 +29,7 @@ func (p *KafkaLogPublisher) Publish(logs []*AssignedTreatmentLog) error {
 	for _, l := range logs {
 		keyBytes, valueBytes, err := newProtobufKafkaLogEntry(l)
 		if err != nil {
-			droppedLogsCounter.WithLabelValues(dropReasonProduceFailed).Inc()
+			droppedLogsCounter.WithLabelValues(dropReasonKafkaProduceFailed).Inc()
 			log.Println("Failed to marshal assigned treatment log:", err)
 			continue
 		}
@@ -43,10 +43,10 @@ func (p *KafkaLogPublisher) Publish(logs []*AssignedTreatmentLog) error {
 		}, nil)
 		if err != nil {
 			if kafkaErr, ok := err.(kafka.Error); ok && kafkaErr.Code() == kafka.ErrQueueFull {
-				droppedLogsCounter.WithLabelValues(dropReasonProducerQueueFull).Inc()
+				droppedLogsCounter.WithLabelValues(dropReasonKafkaProducerQueueFull).Inc()
 				continue
 			}
-			droppedLogsCounter.WithLabelValues(dropReasonProduceFailed).Inc()
+			droppedLogsCounter.WithLabelValues(dropReasonKafkaProduceFailed).Inc()
 			log.Println("Failed to produce assigned treatment log:", err)
 		}
 	}
@@ -61,7 +61,7 @@ func handleDeliveryReports(events chan kafka.Event) {
 		switch ev := e.(type) {
 		case *kafka.Message:
 			if ev.TopicPartition.Error != nil {
-				droppedLogsCounter.WithLabelValues(dropReasonDeliveryFailed).Inc()
+				droppedLogsCounter.WithLabelValues(dropReasonKafkaDeliveryFailed).Inc()
 				log.Println("Failed to deliver assigned treatment log:", ev.TopicPartition.Error)
 			}
 		case kafka.Error:

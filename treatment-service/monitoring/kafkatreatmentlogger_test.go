@@ -60,8 +60,8 @@ func TestKafkaLogPublisherPublishDoesNotWaitForDelivery(t *testing.T) {
 }
 
 func TestKafkaLogPublisherPublishDropsWhenProducerQueueFull(t *testing.T) {
-	queueFull := droppedLogsCounter.WithLabelValues(dropReasonProducerQueueFull)
-	produceFailed := droppedLogsCounter.WithLabelValues(dropReasonProduceFailed)
+	queueFull := droppedLogsCounter.WithLabelValues(dropReasonKafkaProducerQueueFull)
+	produceFailed := droppedLogsCounter.WithLabelValues(dropReasonKafkaProduceFailed)
 	queueFullBefore := testutil.ToFloat64(queueFull)
 	produceFailedBefore := testutil.ToFloat64(produceFailed)
 
@@ -80,7 +80,7 @@ func TestKafkaLogPublisherPublishDropsWhenProducerQueueFull(t *testing.T) {
 }
 
 func TestHandleDeliveryReportsCountsFailures(t *testing.T) {
-	deliveryFailed := droppedLogsCounter.WithLabelValues(dropReasonDeliveryFailed)
+	deliveryFailed := droppedLogsCounter.WithLabelValues(dropReasonKafkaDeliveryFailed)
 	before := testutil.ToFloat64(deliveryFailed)
 
 	events := make(chan kafka.Event, 3)

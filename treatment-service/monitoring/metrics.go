@@ -7,10 +7,10 @@ import (
 
 // Reasons an assigned treatment log was dropped instead of published.
 const (
-	dropReasonQueueFull         = "queue_full"
-	dropReasonProducerQueueFull = "producer_queue_full"
-	dropReasonProduceFailed     = "produce_failed"
-	dropReasonDeliveryFailed    = "delivery_failed"
+	dropReasonQueueFull              = "queue_full"
+	dropReasonKafkaProducerQueueFull = "kafka_producer_queue_full"
+	dropReasonKafkaProduceFailed     = "kafka_produce_failed"
+	dropReasonKafkaDeliveryFailed    = "kafka_delivery_failed"
 )
 
 // droppedLogsCounter counts assigned treatment logs that were dropped, by reason.
